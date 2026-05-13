@@ -1,7 +1,7 @@
 import tkinter as tk
 import random
 
-# Constants
+
 GAME_WIDTH = 600
 GAME_HEIGHT = 600
 SPEED = 100
@@ -43,25 +43,25 @@ def nextturn(snake, food):
     elif direction == "right":
         x += SPACE_SIZE
 
-    # Naya head insert karna
     snake.coordinates.insert(0, (x, y))
-    square = canvas.create_rectangle(x, y, x + SPACE_SIZE, y + SPACE_SIZE, fill=SNAKE_COLOR, tags="snake")
+    square = canvas.create_rectangle(x, y, x + SPACE_SIZE, y + SPACE_SIZE, fill=SNAKE_COLOR)
+
     snake.squares.insert(0, square)
 
-    # Check karna ki kya snake ne food khaya
+    
     if x == food.coordinates[0] and y == food.coordinates[1]:
         global score
         score += 1
         label.config(text="score:{}".format(score))
         canvas.delete("food")
-        food.__init__() # Naya food paida karna
+        food.__init__() 
     else:
-        # Agar food nahi khaya toh tail delete karo
+        
         del snake.coordinates[-1]
         canvas.delete(snake.squares[-1])
         del snake.squares[-1]
 
-    # Collision check (Wall ya Khud se takrana)
+
     if check_collision(snake):
         game_over()
     else:
@@ -81,7 +81,7 @@ def change_direction(new_direction):
 def check_collision(snake):
     x, y = snake.coordinates[0]
 
-    # Wall se takrana
+    
     if x < 0 or x >= GAME_WIDTH:
         return True
     elif y < 0 or y >= GAME_HEIGHT:
@@ -96,10 +96,28 @@ def check_collision(snake):
 
 def game_over(): 
     canvas.delete("all")
-    canvas.create_text(canvas.winfo_width()/2, canvas.winfo_height()/2,
-                       font=('consolas', 70), text="GAME OVER", fill="red", tags="gameover")
+    canvas.create_text(canvas.winfo_width()/2, canvas.winfo_height()/2,font=('consolas', 70), text="GAME OVER", fill="red", tags="gameover")
+    canvas.create_text(canvas.winfo_width()/2, canvas.winfo_height()/2 + 50,font=('consolas', 20), text="Press ENTER to Restart", fill="white", tags="gameover")
 
-# Main Window Setup
+def restart_game(event=None):
+    global score, direction
+    
+   
+    canvas.delete("all")
+    
+   
+    score = 0
+    direction = "down"
+    label.config(text="score:{}".format(score))
+    
+  
+    global my_snake, my_food
+    my_snake = Snake()
+    my_food = Food()
+    
+    
+    nextturn(my_snake, my_food)
+
 window = tk.Tk()
 window.title("snake game")
 window.resizable(False, False)
@@ -115,7 +133,7 @@ canvas.pack()
 
 window.update() 
 
-# Window Centering
+
 window_width = window.winfo_width()
 window_height = window.winfo_height()
 screen_width = window.winfo_screenwidth()
@@ -124,11 +142,13 @@ x = int((screen_width/2) - (window_width/2))
 y = int((screen_height/2) - (window_height/2))
 window.geometry(f"{window_width}x{window_height}+{x}+{y}")
 
-# Key Bindings (Capital Letters are Important)
+
 window.bind('<Left>', lambda event: change_direction('left'))
 window.bind('<Right>', lambda event: change_direction('right'))
 window.bind('<Up>', lambda event: change_direction('up'))
 window.bind('<Down>', lambda event: change_direction('down'))
+window.bind('<Return>', restart_game)
+
 
 my_snake = Snake()
 my_food = Food()
