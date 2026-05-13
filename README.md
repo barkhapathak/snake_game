@@ -1,5 +1,4 @@
 
-Simple English mein, ek achhi README file aisi dikhni chahiye jo koi bhi non-technical banda bhi samajh sake. Ise aap copy karke apni README.md file mein daal sakte hain:
 
 🐍 Simple Snake Game
 A fun and easy-to-play Snake Game made using Python. It’s a great project to see how computer logic and graphics work together.
